@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div>
+      <h1>🏮 LANTERNFALL TACTICS</h1>
+      <p>Hold the river lanterns. Out-position the Gloom Court — every activation matters.</p>
+    </div>
+    <div class="head-stats">
+      <span id="roundBadge">ROUND 1</span>
+      <span id="scoreBadge">SCORE 0</span>
+      <button id="soundBtn" type="button">SOUND ON</button>
+    </div>
+  </header>
+
+  <section id="layout">
+    <div id="boardWrap">
+      <canvas id="board" width="760" height="560" aria-label="Tactical grid"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="hint">Blue tiles = move &nbsp;•&nbsp; Red rings = attack &nbsp;•&nbsp; Green rings = heal</div>
+    </div>
+
+    <aside id="panel">
+      <div class="card objective">
+        <h2>OBJECTIVE</h2>
+        <p>Defeat all 5 Gloom Court units. Captain Vargh is the brute in crimson.</p>
+        <div class="versus"><span id="allyCount">Lantern Guard 4</span><b>VS</b><span id="enemyCount">Gloom Court 5</span></div>
+      </div>
+
+      <div class="card" id="activeCard">
+        <h2 id="activeTitle">ACTIVE UNIT</h2>
+        <div id="activeInfo"></div>
+        <div id="forecast">Hover a red-ringed enemy for a damage forecast.</div>
+        <div class="buttons">
+          <button id="waitBtn" type="button">WAIT / END&nbsp; [E]</button>
+          <button id="undoBtn" type="button">UNDO MOVE&nbsp; [U]</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>TURN ORDER</h2>
+        <ol id="turnOrder"></ol>
+      </div>
+
+      <div class="card controls">
+        <h2>FIELD MANUAL</h2>
+        <p><b>Mouse</b> click blue tile to move, red enemy to strike.</p>
+        <p><b>Arrows / WASD</b> move cursor · <b>Space</b> confirm · <b>E</b> wait · <b>U</b> undo · <b>R</b> restart</p>
+        <p>🌲 Forest +2 DEF, slow &nbsp; ⛰ Hill +2 ATK &nbsp; 🏛 Ruin +1 DEF &nbsp; 🌊 Water blocks</p>
+        <p><b>Flank:</b> +2 damage when an ally stands beside your target. Mira heals; Ivo splashes. <b>Wait = Guard</b> (+2 DEF).</p>
+      </div>
+
+      <div class="card setup">
+        <h2>SKIRMISH</h2>
+        <label>Map
+          <select id="mapSelect">
+            <option value="0">Ember Ford</option>
+            <option value="1">Thorn Hollow</option>
+            <option value="2">Sunken Court</option>
+          </select>
+        </label>
+        <label>Difficulty
+          <select id="diffSelect">
+            <option value="0">Story</option>
+            <option value="1" selected>Standard</option>
+            <option value="2">Hard</option>
+          </select>
+        </label>
+        <button id="restartBtn" type="button">↻ NEW BATTLE [R]</button>
+      </div>
+
+      <div class="card logCard">
+        <h2>BATTLE LOG</h2>
+        <ul id="log"></ul>
+      </div>
+    </aside>
+  </section>
+  <footer>An original turn-based tactics skirmish · Keyboard + mouse · Plays fully offline</footer>
+</main>
+<script src="src/config.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
